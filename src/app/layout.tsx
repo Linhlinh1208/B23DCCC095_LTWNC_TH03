@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import { Providers } from './providers';
+import { Header } from '@/components/Header';
 
 export const metadata: Metadata = {
   title: {
@@ -16,12 +17,18 @@ export default function RootLayout({
 }) {
   return (
     <html lang="vi">
-      <body style={{ fontFamily: 'Arial, sans-serif', margin: '0 auto', maxWidth: 960, padding: '16px' }}>
-        <header style={{ borderBottom: '1px solid #ccc', paddingBottom: '12px', marginBottom: '20px', display: 'flex', gap: '16px' }}>
-          <Link href="/">Trang chủ</Link>
-          <Link href="/posts">Tin đăng</Link>
-        </header>
-        <main>{children}</main>
+      <body
+        style={{
+          fontFamily: 'Arial, sans-serif',
+          margin: '0 auto',
+          maxWidth: 960,
+          padding: '16px',
+        }}
+      >
+        <Providers>
+          <Header />
+          <main>{children}</main>
+        </Providers>
       </body>
     </html>
   );
